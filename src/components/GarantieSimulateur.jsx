@@ -40,8 +40,12 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
   const choisi = niveaux.find((n) => n.code === code);
   const choisiOk = choisi && prixDe(choisi, duree) != null;
   const optionsDispo = choisiOk ? choisi.options.filter((o) => o.duree === duree) : [];
-  const base = choisiOk ? (choisi.incluse && duree === 3 ? 0 : prixDe(choisi, duree)) : 0;
-  const total = base + optionsDispo.filter((o) => opts.includes(o.code)).reduce((s, o) => s + Number(o.prix_ttc), 0);
+  const optsChoisies = optionsDispo.filter((o) => opts.includes(o.code));
+  const inclusChoisi = Boolean(choisiOk && choisi.incluse && duree === 3);
+  // La garantie incluse n'est gratuite que seule : avec une option, elle est facturée au tarif plein (assureur + marge).
+  const tarifPlein = inclusChoisi && optsChoisies.length > 0;
+  const base = choisiOk ? (inclusChoisi && !tarifPlein ? 0 : prixDe(choisi, duree)) : 0;
+  const total = base + optsChoisies.reduce((s, o) => s + Number(o.prix_ttc), 0);
 
   const changerDuree = (d) => {
     setDuree(d);
@@ -74,7 +78,7 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
         {niveaux.map((n) => {
           const p = prixDe(n, duree);
           const dispo = p != null;
-          const inclus = n.incluse && duree === 3;
+          const inclus = n.incluse && duree === 3 && !(n.code === code && tarifPlein);
           return (
             <button key={n.code} type="button" disabled={!dispo}
               className={"gs__niveau" + (n.code === code && dispo ? " on" : "")}
@@ -91,6 +95,11 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
       {optionsDispo.length > 0 && (
         <div className="gs__options">
           <span className="gs__opt-t">Options</span>
+          {inclusChoisi && (
+            <p className="gs__opt-note">
+              Une option n'est pas compatible avec la garantie incluse : si vous en choisissez une, la garantie {choisi.nom} 3 mois est facturée au tarif plein ({eur(prixDe(choisi, duree))}) en plus de l'option.
+            </p>
+          )}
           {optionsDispo.map((o) => (
             <label key={o.code} className={"gs__opt" + (opts.includes(o.code) ? " on" : "")}>
               <input type="checkbox" checked={opts.includes(o.code)}
@@ -105,7 +114,7 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
       {choisiOk && (
         <div className="gs__total">
           <div>
-            <span className="gs__total-l">Garantie {choisi.nom} · {duree} mois</span>
+            <span className="gs__total-l">Garantie {choisi.nom} · {duree} mois{tarifPlein ? " (tarif plein) + options" : ""}</span>
             <span className="gs__total-d">Diagnostics jusqu'à {eur(choisi.diagnostics_ttc)} · assistance 24h/24</span>
           </div>
           <strong>{total === 0 ? "Incluse" : eur(total)}</strong>
