@@ -62,7 +62,7 @@
 .vp-onglets button { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid transparent; border-radius: 10px; background: #eaf0fb; color: #0b2545; font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
 .vp-onglets button:hover { background: #dbe6f8; }
 .vp-onglets button.is-active { background: #1d4ed8; color: #fff; }
-.vp-panneau { background: #f7f9fc; border: 1px solid #e3e8f0; border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.vp-panneau { background: #f7f9fc; border: 1px solid #e3e8f0; border-radius: 12px; padding: 14px 16px; min-width: 0; overflow-x: auto; container-type: inline-size; }
 .vp-pneus { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; align-items: center; }
 .vp-freins { grid-column: 1 / -1; max-width: none; border-top: 1px solid #e3e8f0; padding-top: 4px; }
 .vp-pneus .pneus-schema__svg { max-width: 230px; }
@@ -91,6 +91,12 @@
 .vp-agent strong { display: block; } .vp-agent small { color: #475569; }
 .vp-appel-mobile { display: none; }
 
+/* Cadre étroit (colonne d'onglets + colonne achat) : schéma au-dessus, tableau en dessous, rien ne dépasse */
+@container (max-width: 640px) {
+  .vp-pneus { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .vp-pneus .vp-tableau { max-width: none; }
+  .vp-lignes { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1100px) { .vp-pneus { grid-template-columns: 1fr; justify-items: center; } .vp-tableau { max-width: 420px; } }
 @media (max-width: 900px) {
   /* minmax(0, 1fr) : sans cela, un contenu large (tableau des pneus) élargit la colonne au-delà de l'écran */
