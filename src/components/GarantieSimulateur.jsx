@@ -95,11 +95,6 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
       {optionsDispo.length > 0 && (
         <div className="gs__options">
           <span className="gs__opt-t">Options</span>
-          {inclusChoisi && (
-            <p className="gs__opt-note">
-              Une option n'est pas compatible avec la garantie incluse : si vous en choisissez une, la garantie {choisi.nom} 3 mois est facturée au tarif plein ({eur(prixDe(choisi, duree))}) en plus de l'option.
-            </p>
-          )}
           {optionsDispo.map((o) => (
             <label key={o.code} className={"gs__opt" + (opts.includes(o.code) ? " on" : "")}>
               <input type="checkbox" checked={opts.includes(o.code)}
@@ -114,7 +109,7 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
       {choisiOk && (
         <div className="gs__total">
           <div>
-            <span className="gs__total-l">Garantie {choisi.nom} · {duree} mois{tarifPlein ? " (tarif plein) + options" : ""}</span>
+            <span className="gs__total-l">Garantie {choisi.nom} · {duree} mois</span>
             <span className="gs__total-d">Diagnostics jusqu'à {eur(choisi.diagnostics_ttc)} · assistance 24h/24</span>
           </div>
           <strong>{total === 0 ? "Incluse" : eur(total)}</strong>
