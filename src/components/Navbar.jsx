@@ -66,7 +66,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`} ref={racine}>
       <div className="navbar__inner">
         <NavLink to="/" className="logo" onClick={fermer}>
-          <img src="/caractif-logo.png" alt="CarActif" />
+          <span className="logo-mot" aria-label="CarActif"><span className="logo-mot__car">Car</span><span className="logo-mot__actif">Actif</span></span>
         </NavLink>
 
         <div className={`nav-links ${isOpen ? "open" : ""}`}>
@@ -114,7 +114,10 @@ export default function Navbar() {
           })}
 
           <NavLink to="/vehicules" onClick={fermer} className={lien}>Nos véhicules</NavLink>
+          <Link to="/estimation" onClick={fermer} className="nav-cta nav-cta--mobile">Estimer ma voiture</Link>
         </div>
+
+        <Link to="/estimation" onClick={fermer} className="nav-cta">Estimer ma voiture</Link>
 
         <button
           type="button"
