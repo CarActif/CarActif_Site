@@ -25,3 +25,9 @@
   line-height: 1.6;
 }
 
+
+.mentions-maj { text-align: center; font-size: .85rem; color: var(--text3); margin: -1rem 0 2rem; }
+.mentions-page ul { padding-left: 1.2rem; display: grid; gap: .5rem; line-height: 1.6; }
+.mentions-page a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.mentions-page h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+@media (max-width: 600px) { .mentions-page { margin: .75rem; padding: 1.25rem; } }
