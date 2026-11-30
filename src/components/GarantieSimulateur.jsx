@@ -5,6 +5,10 @@ import "./GarantieSimulateur.css";
 const eur = (n) =>
   Number(n).toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
 
+// Extension de garantie : la garantie de 3 mois est un forfait inclus, non modifiable.
+// Ici l'acheteur ne module que la prolongation (6, 12, 24 mois), le niveau et les options.
+const DUREE_INCLUSE = 3;
+
 export default function GarantieSimulateur({ annee, kilometrage, marque, messageVide }) {
   const [niveaux, setNiveaux] = useState(null);
   const [duree, setDuree] = useState(null);
@@ -20,32 +24,29 @@ export default function GarantieSimulateur({ annee, kilometrage, marque, message
       if (!actif) return;
       const liste = !error && Array.isArray(data) ? data : [];
       setNiveaux(liste);
-      const incl = liste.find((n) => n.incluse) || liste[0];
-      if (incl) {
-        setCode(incl.code);
-        setDuree(incl.durees[0]?.duree ?? null);
-      }
+      const premiere = [...new Set(liste.flatMap((n) => n.durees.map((d) => d.duree)))].filter((d) => d > DUREE_INCLUSE).sort((x, y) => x - y)[0];
+      const niv = liste.find((n) => n.durees.some((d) => d.duree === premiere));
+      setDuree(premiere ?? null);
+      setCode(niv?.code ?? null);
+      setOpts([]);
     });
     return () => { actif = false; };
   }, [annee, kilometrage, marque]);
 
   const dureesDispo = useMemo(
-    () => [...new Set((niveaux || []).flatMap((n) => n.durees.map((d) => d.duree)))].sort((a, b) => a - b),
+    () => [...new Set((niveaux || []).flatMap((n) => n.durees.map((d) => d.duree)))].filter((d) => d > DUREE_INCLUSE).sort((a, b) => a - b),
     [niveaux]
   );
 
   if (!niveaux) return messageVide ? <div className="gs gs--vide">Calcul en cours...</div> : null;
-  if (niveaux.length === 0) return messageVide ? <div className="gs gs--vide">{messageVide}</div> : null;
+  if (niveaux.length === 0 || dureesDispo.length === 0) return messageVide ? <div className="gs gs--vide">{messageVide}</div> : null;
 
   const prixDe = (n, d) => n.durees.find((x) => x.duree === d)?.prix_ttc ?? null;
   const choisi = niveaux.find((n) => n.code === code);
   const choisiOk = choisi && prixDe(choisi, duree) != null;
   const optionsDispo = choisiOk ? choisi.options.filter((o) => o.duree === duree) : [];
   const optsChoisies = optionsDispo.filter((o) => opts.includes(o.code));
-  const inclusChoisi = Boolean(choisiOk && choisi.incluse && duree === 3);
-  // La garantie incluse n'est gratuite que seule : avec une option, elle est facturée au tarif plein (assureur + marge).
-  const tarifPlein = inclusChoisi && optsChoisies.length > 0;
-  const base = choisiOk ? (inclusChoisi && !tarifPlein ? 0 : prixDe(choisi, duree)) : 0;
+  const base = choisiOk ? prixDe(choisi, duree) : 0;
   const total = base + optsChoisies.reduce((s, o) => s + Number(o.prix_ttc), 0);
 
   const changerDuree = (d) => {
@@ -62,10 +63,11 @@ export default function GarantieSimulateur({ annee, kilometrage, marque, message
     <div className="gs">
       <div className="gs__top">
         <div>
-          <h3 className="gs__title">Simulez votre garantie</h3>
-          <p className="gs__sub">Prix calculé pour ce véhicule, sans franchise.</p>
+          <span className="gs__kicker">Extension de garantie</span>
+          <h3 className="gs__title">Prolongez votre protection</h3>
+          <p className="gs__sub">Aux 3 mois offerts, ajoutez jusqu'à {Math.max(...dureesDispo)} mois de couverture, sans franchise.</p>
         </div>
-        <div className="gs__seg" role="tablist" aria-label="Durée de la garantie">
+        <div className="gs__seg" role="tablist" aria-label="Durée de l'extension">
           {dureesDispo.map((d) => (
             <button key={d} type="button" role="tab" aria-selected={d === duree}
               className={d === duree ? "on" : ""} onClick={() => changerDuree(d)}>
@@ -79,7 +81,6 @@ export default function GarantieSimulateur({ annee, kilometrage, marque, message
         {niveaux.map((n) => {
           const p = prixDe(n, duree);
           const dispo = p != null;
-          const inclus = n.incluse && duree === 3 && !(n.code === code && tarifPlein);
           return (
             <button key={n.code} type="button" disabled={!dispo}
               className={"gs__niveau" + (n.code === code && dispo ? " on" : "")}
@@ -87,7 +88,7 @@ export default function GarantieSimulateur({ annee, kilometrage, marque, message
               <span className="gs__nom">{n.nom}</span>
               <span className="gs__plafond">{eur(n.plafond_eur)}</span>
               <span className="gs__plafond-l">de prise en charge par sinistre</span>
-              <span className="gs__prix">{!dispo ? "Indisponible" : inclus ? "Incluse" : eur(p)}</span>
+              <span className="gs__prix">{!dispo ? "Indisponible" : eur(p)}</span>
             </button>
           );
         })}
@@ -110,10 +111,10 @@ export default function GarantieSimulateur({ annee, kilometrage, marque, message
       {choisiOk && (
         <div className="gs__total">
           <div>
-            <span className="gs__total-l">Garantie {choisi.nom} · {duree} mois</span>
+            <span className="gs__total-l">Extension {choisi.nom} · {duree} mois</span>
             <span className="gs__total-d">Diagnostics jusqu'à {eur(choisi.diagnostics_ttc)} · assistance 24h/24</span>
           </div>
-          <strong>{total === 0 ? "Incluse" : eur(total)}</strong>
+          <strong>{eur(total)}</strong>
         </div>
       )}
       <p className="gs__mention">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import supabase from "../supabase";
-import { GARANTIE_INCLUSE_DEFAUT, AVANTAGES_GARANTIE, eligibiliteGarantie } from "../lib/garantieInclusse";
+import { GARANTIE_INCLUSE_DEFAUT, eligibiliteGarantie } from "../lib/garantieInclusse";
 import GarantieSimulateur from "./GarantieSimulateur";
 import "./GarantieInclusse.css";
 
@@ -28,9 +28,10 @@ export default function GarantieInclusse({ annee, kilometrage, marque }) {
   return (
     <section className="infos-cles-container glass-card garantie-incluse" aria-labelledby="garantie-incluse-title">
       <div className="garantie-incluse__head">
-        <span className="garantie-incluse__badge">Incluse</span>
+        <span className="garantie-incluse__badge">Offerte</span>
         <h2 id="garantie-incluse-title" className="garantie-incluse__title">Garantie mécanique 3 mois</h2>
       </div>
+      <p className="garantie-incluse__forfait">Forfait inclus avec chaque véhicule éligible, non modifiable.</p>
 
       {eligible === false ? (
         <p className="garantie-incluse__alerte">
@@ -38,16 +39,7 @@ export default function GarantieInclusse({ annee, kilometrage, marque }) {
           {Number(niveau.km_max).toLocaleString("fr-FR")} km). Votre agent vous indique les solutions possibles.
         </p>
       ) : (
-        <>
-          {eligible === null && (
-            <p className="garantie-incluse__alerte">Éligibilité à confirmer avec l'agent CarActif.</p>
-          )}
-          <ul className="garantie-incluse__liste">
-            {AVANTAGES_GARANTIE.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </>
+        eligible === null && <p className="garantie-incluse__alerte">Éligibilité à confirmer avec l'agent CarActif.</p>
       )}
 
       <GarantieSimulateur annee={annee} kilometrage={kilometrage} marque={marque} />

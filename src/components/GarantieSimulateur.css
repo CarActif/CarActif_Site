@@ -26,3 +26,4 @@
 .gs__total-d { display: block; font-size: .78rem; opacity: .8; margin-top: 2px; }
 .gs__total strong { font-size: 1.5rem; white-space: nowrap; }
 .gs__mention { font-size: .78rem; color: #64748b; margin: 10px 0 0; }
+.gs__kicker { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1d4ed8; background: #eaf0ff; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; }

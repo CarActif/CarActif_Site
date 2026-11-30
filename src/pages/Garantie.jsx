@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import usePageMeta from "../lib/usePageMeta";
-import { AVANTAGES_GARANTIE, GARANTIE_INCLUSE_DEFAUT } from "../lib/garantieInclusse";
+import { GARANTIE_INCLUSE_DEFAUT } from "../lib/garantieInclusse";
+import GarantieDemo from "../components/GarantieDemo";
 import "./CommentCaMarche.css";
 
 export default function Garantie() {
@@ -19,15 +20,11 @@ export default function Garantie() {
       </section>
 
       <section className="ccm-section">
-        <div className="chip-header" role="heading" aria-level="2">
-          <span className="chip-title"><span className="chip-bold">Ce qui est inclus</span></span>
-        </div>
         <div className="ccm-step glass-card">
-          <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8 }}>
-            {AVANTAGES_GARANTIE.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
+          <p style={{ margin: 0 }}>
+            <strong>3 mois de garantie mécanique offerts</strong>, avec chaque véhicule éligible. C'est un forfait
+            inclus, non modifiable : rien à choisir, rien à payer.
+          </p>
         </div>
       </section>
 
@@ -42,16 +39,15 @@ export default function Garantie() {
         </p>
       </section>
 
-      <section className="ccm-section">
+      <section className="ccm-section ccm-garantie">
         <div className="chip-header" role="heading" aria-level="2">
           <span className="chip-title"><span className="chip-bold">Étendre la garantie</span></span>
         </div>
-        <p>
-          Pour une durée plus longue ou un niveau de couverture supérieur (plafond de prise en charge plus élevé,
-          sans vétusté, véhicule de remplacement), l'acheteur peut demander une extension à l'agent CarActif.
-          Les niveaux disponibles dépendent de l'âge et du kilométrage du véhicule. L'agent présente l'offre et son prix
-          au moment de la vente.
+        <p className="section-subtitle">
+          Pour une durée plus longue ou une couverture plus haute (plafond supérieur, sans vétusté, véhicule de
+          remplacement), choisissez une extension. Déplacez les curseurs pour voir les niveaux et prix d'un véhicule comme le vôtre.
         </p>
+        <GarantieDemo />
       </section>
 
       <section className="ccm-section">

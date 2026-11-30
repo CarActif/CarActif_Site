@@ -187,9 +187,9 @@ export default function CommentCaMarche() {
           <span className="chip-title"><span className="chip-bold">Et la garantie ?</span></span>
         </div>
         <p className="section-subtitle">
-          Une garantie mécanique de 3 mois est incluse pour l'acheteur (véhicules éligibles).
-          Déplacez les curseurs pour voir ce que couvre la garantie et ce que coûtent les niveaux supérieurs
-          pour un véhicule comme le vôtre.
+          3 mois de garantie mécanique sont offerts à l'acheteur (véhicules éligibles), sans rien à choisir.
+          Pour aller plus loin, une extension de 6 à 24 mois est possible : déplacez les curseurs pour voir
+          les niveaux et les prix pour un véhicule comme le vôtre.
         </p>
         <GarantieDemo />
         <p className="ccm-garantie-lien">
