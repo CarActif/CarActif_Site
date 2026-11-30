@@ -33,3 +33,7 @@
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 .steps-row li:hover, .partners-row li:hover { transition-delay: 0s; }
+
+/* Bouton Filtres de la liste des véhicules : pastille nette et en relief */
+.filters-burger { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid #d3d9e3; background: #fff; color: #0b1a2e; font-weight: 600; box-shadow: 0 6px 16px -6px rgba(15,23,42,.25); transition: transform .18s, box-shadow .2s; }
+.filters-burger:active { transform: scale(.97); }

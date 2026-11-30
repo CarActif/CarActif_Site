@@ -8,6 +8,12 @@ function isValidPhoneFR(phone) {
   return /^(0[1-9]\d{8}|\+33[1-9]\d{8})$/.test((phone || "").replace(/[\s.\-]/g, ""));
 }
 
+// Plaque obligatoire : SIV (AB-123-CD, avec ou sans tirets) ou ancien format (1234 AB 59)
+function isValidPlaque(p) {
+  const v = (p || "").toUpperCase().replace(/[\s-]/g, "");
+  return /^[A-Z]{2}\d{3}[A-Z]{2}$/.test(v) || /^\d{1,4}[A-Z]{1,3}\d{2,3}$/.test(v);
+}
+
 const initial = { prenom: "", nom: "", telephone: "", email: "", plaque: "", kilometrage: "", consentementRgpd: false, societeSite: "" };
 
 /** Demande d'estimation simplifiée : le client laisse ses coordonnées, un conseiller le rappelle. */
@@ -25,6 +31,7 @@ export default function DemandeEstimation() {
     const err = {};
     if (!form.prenom.trim()) err.prenom = "Le prénom est requis.";
     if (!form.nom.trim()) err.nom = "Le nom est requis.";
+    if (!isValidPlaque(form.plaque)) err.plaque = "La plaque d'immatriculation est obligatoire (ex : AB-123-CD).";
     if (!isValidPhoneFR(form.telephone)) err.telephone = "Numéro de téléphone invalide.";
     if (!isValidEmail(form.email)) err.email = "Adresse email invalide.";
     if (!form.consentementRgpd) err.consentementRgpd = "L'accord est requis pour envoyer votre demande.";
@@ -35,7 +42,7 @@ export default function DemandeEstimation() {
     setSubmitError("");
     const infos = [
       "Demande d'estimation de véhicule",
-      form.plaque.trim() ? `Plaque : ${form.plaque.trim().toUpperCase()}` : null,
+      `Plaque : ${form.plaque.trim().toUpperCase()}`,
       form.kilometrage.trim() ? `Kilométrage : ${form.kilometrage.trim()} km` : null,
     ].filter(Boolean).join(" - ");
     try {
@@ -102,8 +109,9 @@ export default function DemandeEstimation() {
         {errors.email && <span className="bp-error">{errors.email}</span>}
       </div>
       <div className="bp-field">
-        <label htmlFor="plaque">Plaque d'immatriculation (facultatif)</label>
-        <input id="plaque" type="text" placeholder="AA-123-AA" maxLength={9} autoComplete="off" value={form.plaque} onChange={set("plaque")} disabled={submitting} />
+        <label htmlFor="plaque">Plaque d'immatriculation *</label>
+        <input id="plaque" type="text" placeholder="AA-123-AA" maxLength={12} autoCapitalize="characters" autoComplete="off" required aria-required="true" value={form.plaque} onChange={set("plaque")} disabled={submitting} style={{ textTransform: "uppercase" }} />
+        {errors.plaque && <span className="bp-error">{errors.plaque}</span>}
       </div>
       <div className="bp-field">
         <label htmlFor="kilometrage">Kilométrage (facultatif)</label>

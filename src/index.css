@@ -402,3 +402,8 @@ footer.site-footer a:hover {
 .btn-secondary { background: #fff !important; color: var(--navy) !important; border: 2px solid var(--navy) !important; font-weight: 600; border-radius: 10px !important; }
 .btn-secondary:hover { background: var(--navy) !important; color: #fff !important; }
 body { font-size: 16px; color: var(--text); }
+
+/* Smartphone : champs à 16 px minimum, sinon iPhone zoome au toucher */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+}

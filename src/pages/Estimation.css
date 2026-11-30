@@ -2,32 +2,35 @@
    le reste du site (encore en thème clair). Test isolé sur /estimation. */
 
 .bp-page {
-  --blue: #007aff;
-  --purple: #8e54e9;
-  --teal: #00c6a2;
-  --dark: #17171f;
-  --dark2: #202029;
-  --surface: rgba(255, 255, 255, 0.09);
-  --surface2: rgba(255, 255, 255, 0.14);
-  --border: rgba(255, 255, 255, 0.16);
-  --border2: rgba(255, 255, 255, 0.26);
-  --bp-text: #f5f5f7;
-  --bp-text2: rgba(245, 245, 247, 0.7);
-  --bp-text3: rgba(245, 245, 247, 0.42);
-  --green: #30d158;
-  --orange: #ff9f0a;
-  --red: #ff453a;
+  --blue: #1d4ed8;
+  --purple: #1d4ed8;
+  --teal: #0c9a76;
+  --surface: #ffffff;
+  --surface2: #ffffff;
+  --border: #d3d9e3;
+  --border2: #b8c1d0;
+  --bp-text: #0b1a2e;
+  --bp-text2: #334155;
+  --bp-text3: #526078;
+  --green: #0c9a76;
+  --orange: #b45309;
+  --red: #c0262d;
 
   position: relative;
   overflow: hidden;
   max-width: 760px;
-  margin: 2rem auto 3.5rem;
-  padding: 3.5rem 2.5rem;
-  border-radius: 32px;
-  background: linear-gradient(160deg, #232330 0%, #1a1a23 55%, #1e1e2a 100%);
+  margin: 1.5rem auto 3.5rem;
+  padding: 3rem 2.5rem;
+  border-radius: 28px;
+  background: #ffffff;
   border: 1px solid var(--border);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 56px -20px rgba(15, 23, 42, 0.18);
   color: var(--bp-text);
   font-family: "Inter", -apple-system, "SF Pro Display", sans-serif;
+}
+
+@media (max-width: 600px) {
+  .bp-page { margin: 0.75rem 0.75rem 2rem; padding: 1.75rem 1.25rem; border-radius: 24px; }
 }
 
 .bp-page * {
@@ -48,7 +51,7 @@
   top: -160px;
   left: -160px;
   background: radial-gradient(circle, var(--blue), transparent 70%);
-  opacity: 0.4;
+  opacity: 0.08;
 }
 
 .bp-orb--purple {
@@ -57,7 +60,7 @@
   bottom: -140px;
   right: -140px;
   background: radial-gradient(circle, var(--purple), transparent 70%);
-  opacity: 0.32;
+  opacity: 0.06;
 }
 
 .bp-page > *:not(.bp-orb) {
@@ -85,7 +88,7 @@
   text-align: center;
   font-weight: 500;
   border-radius: 16px;
-  background: rgba(48, 209, 88, 0.08);
-  border: 1px solid rgba(48, 209, 88, 0.22);
-  color: #f5f5f7;
+  background: rgba(12, 154, 118, 0.08);
+  border: 1px solid rgba(12, 154, 118, 0.3);
+  color: var(--bp-text);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, X, Images, Calendar, Gauge, Fuel, Settings2, MapPin, Phone, ChevronLeft, ChevronRight,
@@ -42,6 +42,9 @@ export default function VehiclePage() {
   const [galerie, setGalerie] = useState(false);
   const [v, setV] = useState(null);
   const [photo, setPhoto] = useState(0);
+  const [glisse, setGlisse] = useState(0); // décalage en pixels pendant le glissement du doigt
+  const doigt = useRef(null);
+  const vignettes = useRef(null);
   const [onglet, setOnglet] = useState("pneus");
 
   useEffect(() => {
@@ -60,6 +63,12 @@ export default function VehiclePage() {
     v ? `${v.marque} ${v.modele} ${v.annee ?? ""} en vente avec CarActif : état détaillé, garantie 3 mois incluse, paiement sécurisé par séquestre.` : undefined
   );
 
+  // La vignette active reste visible dans la bande des miniatures
+  useEffect(() => {
+    const b = vignettes.current?.children[photo];
+    if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [photo]);
+
   const photos = useMemo(() => (Array.isArray(v?.photo_url) ? v.photo_url.filter(Boolean) : []), [v]);
 
   if (!v) return <p className="vp-chargement">Chargement...</p>;
@@ -73,6 +82,18 @@ export default function VehiclePage() {
   const tel = agent?.telephone ? String(agent.telephone).replace(/\s/g, "") : null;
   const lieu = [v.ville, v.departement && `(${v.departement})`].filter(Boolean).join(" ");
   const suivant = (d) => setPhoto((p) => (p + d + photos.length) % photos.length);
+  const debutGlisse = (e) => { doigt.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, horiz: null }; };
+  const pendantGlisse = (e) => {
+    const d = doigt.current; if (!d) return;
+    const dx = e.touches[0].clientX - d.x, dy = e.touches[0].clientY - d.y;
+    if (d.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) d.horiz = Math.abs(dx) > Math.abs(dy);
+    if (d.horiz) setGlisse(dx);
+  };
+  const finGlisse = () => {
+    const d = doigt.current; doigt.current = null;
+    if (d?.horiz && Math.abs(glisse) > 50) suivant(glisse < 0 ? 1 : -1);
+    setGlisse(0);
+  };
 
   const pneus = [
     ["Avant gauche", v.pneu_av_g, v.pneu_av_g_int],
@@ -93,9 +114,13 @@ export default function VehiclePage() {
   return (
     <div className="vp">
       <header className="vp-hero">
-        <div className="vp-hero__photo">
+        <div className="vp-hero__photo" onTouchStart={photos.length > 1 ? debutGlisse : undefined} onTouchMove={photos.length > 1 ? pendantGlisse : undefined} onTouchEnd={photos.length > 1 ? finGlisse : undefined} onTouchCancel={photos.length > 1 ? finGlisse : undefined}>
           {photos.length > 0 ? (
-            <img src={photos[photo]} alt={`${titre}, photo ${photo + 1}`} />
+            <div className={`vp-piste${glisse ? " is-glisse" : ""}`} style={{ transform: `translate3d(calc(${-photo * 100}% + ${glisse}px), 0, 0)` }}>
+              {photos.map((u, i) => (
+                <img key={u + i} src={u} alt={`${titre}, photo ${i + 1}`} className={i === photo ? "is-actif" : ""} loading={Math.abs(i - photo) <= 1 ? "eager" : "lazy"} draggable="false" />
+              ))}
+            </div>
           ) : (
             <div className="vp-hero__vide">Photos à venir</div>
           )}
@@ -130,7 +155,7 @@ export default function VehiclePage() {
           </div>
         </div>
         {photos.length > 1 && (
-          <div className="vp-vignettes" role="list">
+          <div className="vp-vignettes" role="list" ref={vignettes}>
             {photos.map((u, i) => (
               <button key={u + i} type="button" role="listitem" className={i === photo ? "is-active" : ""} onClick={() => setPhoto(i)} aria-label={`Afficher la photo ${i + 1}`}>
                 <img src={u} alt="" loading="lazy" />

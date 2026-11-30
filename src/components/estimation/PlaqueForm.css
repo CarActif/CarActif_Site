@@ -60,9 +60,10 @@
 
 .bp-field input {
   width: 100%;
+  min-height: 52px;
   padding: 0.85rem 1rem;
-  border-radius: 14px;
-  border: 1px solid var(--border);
+  border-radius: 16px;
+  border: 1.5px solid var(--border2);
   background: var(--surface);
   color: var(--bp-text);
   font-size: 1rem;
@@ -78,7 +79,7 @@
   outline: none;
   border-color: var(--blue);
   background: var(--surface2);
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
 }
 
 .bp-field input:disabled {
@@ -97,7 +98,7 @@
   padding: 0.9rem 1.5rem;
   border: none;
   border-radius: 100px;
-  background: linear-gradient(135deg, var(--blue), var(--purple));
+  background: var(--blue);
   color: #fff;
   font-family: inherit;
   font-size: 0.95rem;
@@ -113,7 +114,7 @@
 
 .bp-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px -8px rgba(0, 122, 255, 0.6);
+  box-shadow: 0 14px 30px -8px rgba(29, 78, 216, 0.5);
 }
 
 .bp-btn:disabled {
