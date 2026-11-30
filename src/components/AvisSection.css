@@ -1,0 +1,53 @@
+.avis { max-width: 1100px; }
+.avis-resume { display: grid; grid-template-columns: auto 1fr auto; gap: 28px 40px; align-items: center; margin: 32px auto 8px; padding: 26px 32px; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(15,23,42,.03), 0 10px 30px rgba(15,23,42,.07); text-align: left; }
+.avis-note { display: grid; justify-items: center; gap: 4px; padding-right: 36px; border-right: 1px solid var(--border, #e2e8f0); }
+.avis-note strong { font-size: 3.4rem; line-height: 1; letter-spacing: -.04em; color: var(--text, #0f172a); }
+.avis-note > span:first-of-type { display: none; }
+.avis-note small { color: var(--text2, #475569); font-size: .85rem; margin-top: 2px; }
+.avis-etoiles { display: inline-flex; gap: 2px; }
+.avis-etoiles svg { color: #cbd5e1; fill: #e2e8f0; }
+.avis-etoiles svg.on { color: #f5a524; fill: #f5a524; }
+.avis-barres { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; min-width: 0; }
+.avis-barres li { display: grid; grid-template-columns: 30px 1fr 26px; align-items: center; gap: 10px; font-size: .82rem; color: var(--text2, #475569); }
+.avis-barres li > span:first-child { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.avis-barres li svg { fill: #f5a524; color: #f5a524; }
+.avis-barre { height: 7px; border-radius: 99px; background: #eef2f7; overflow: hidden; }
+.avis-barre span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f5a524, #f7b955); }
+.avis-nb { text-align: right; font-variant-numeric: tabular-nums; }
+.avis-garanties { display: grid; gap: 10px; font-size: .86rem; color: var(--text, #0f172a); font-weight: 600; }
+.avis-garanties span { display: inline-flex; align-items: center; gap: 8px; }
+.avis-garanties svg { color: var(--blue, #1d4ed8); flex: none; }
+.avis-maquette { font-style: normal; font-weight: 500; font-size: .68rem; color: var(--text3, #94a3b8); letter-spacing: .02em; }
+.avis-filtres { display: inline-flex; gap: 4px; margin: 28px auto 22px; padding: 4px; background: #eef1f6; border-radius: 99px; }
+.avis-filtres button { border: 0; background: transparent; padding: 9px 18px; border-radius: 99px; font: inherit; font-size: .88rem; font-weight: 600; color: var(--text2, #475569); cursor: pointer; transition: background .2s, color .2s; }
+.avis-filtres button.on { background: var(--navy, #0b2545); color: #fff; }
+.avis-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; align-items: stretch; }
+.avis-carte { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 18px; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.03), 0 6px 20px rgba(15,23,42,.06); transition: transform .25s ease, box-shadow .25s ease; animation: avisIn .4s ease both; }
+.avis-carte:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,.04), 0 16px 34px rgba(15,23,42,.11); }
+@keyframes avisIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.avis-carte__top { display: flex; justify-content: space-between; align-items: center; }
+.avis-carte time { font-size: .76rem; color: var(--text3, #94a3b8); text-transform: capitalize; }
+.avis-carte p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--text, #1e293b); flex: 1; }
+.avis-carte footer { display: flex; align-items: center; gap: 11px; padding-top: 14px; border-top: 1px solid #eef1f6; }
+.avis-init { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #1d4ed8, #0b2545); color: #fff; font-weight: 700; font-size: .95rem; }
+.avis-carte footer b { display: block; font-size: .9rem; color: var(--text, #0f172a); }
+.avis-carte footer small { color: var(--text2, #64748b); font-size: .78rem; }
+.avis-role { margin-left: auto; font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+.avis-role--acheteur { background: #e8f0ff; color: #1d4ed8; }
+.avis-role--vendeur { background: #e6f6ec; color: #15803d; }
+.avis-plus { margin-top: 28px; padding: 13px 28px; border-radius: 99px; border: 1.5px solid var(--navy, #0b2545); background: transparent; color: var(--navy, #0b2545); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+.avis-plus:hover { background: var(--navy, #0b2545); color: #fff; }
+@media (max-width: 980px) {
+  .avis-resume { grid-template-columns: auto 1fr; }
+  .avis-garanties { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; padding-top: 14px; border-top: 1px solid var(--border, #e2e8f0); }
+  .avis-grille { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .avis-resume { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; }
+  .avis-note { border-right: 0; padding: 0 0 18px; border-bottom: 1px solid var(--border, #e2e8f0); }
+  .avis-garanties { grid-auto-flow: row; justify-content: start; }
+  .avis-filtres { width: 100%; }
+  .avis-filtres button { flex: 1; padding: 9px 4px; font-size: .78rem; }
+  .avis-grille { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .avis-carte { animation: none; transition: none; } }

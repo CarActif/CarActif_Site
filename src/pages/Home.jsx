@@ -6,6 +6,8 @@ import usePageMeta from "../lib/usePageMeta";
 import "./HomeExtra.css";
 import "./HomeFx.css";
 import { MapPin, ClipboardCheck, Lock, KeyRound, ArrowRight } from "lucide-react";
+import AvisSection from "../components/AvisSection";
+import { AVIS_MAQUETTE } from "../data/avisMaquette";
 import Dashboard from "../components/Dashboard";
 import { MANDAT_CARD_SELECT } from "../utils/mandats";
 
@@ -32,6 +34,13 @@ const Mots = ({ texte }) => texte.split(" ").map((m, i) => (
     <span className="fx-mot"><span style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{m}</span></span>{" "}
   </Fragment>
 ));
+
+function modeMaquette() {
+  try {
+    if (new URLSearchParams(window.location.search).has("maquette")) sessionStorage.setItem("maquette", "1");
+    return sessionStorage.getItem("maquette") === "1";
+  } catch { return false; }
+}
 
 export default function Home() {
   const racine = useRef(null);
@@ -102,6 +111,8 @@ export default function Home() {
           </ol>
           <Link to="/comment-ca-marche" className="steps-lien">Voir le détail <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
+
+        <AvisSection avis={modeMaquette() ? AVIS_MAQUETTE : []} maquette />
 
         <section className="simple-section" data-reveal>
           <h2 className="simple-title">Nos partenaires</h2>
