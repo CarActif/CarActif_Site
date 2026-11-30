@@ -1,17 +1,14 @@
 import React from "react";
 import PropTypes from "prop-types";
 import "./AgentHeaderCompact.css";
+import AgentAvatar from "./AgentAvatar";
 
 export default function AgentHeaderCompact({ avatarSrc, fullName, secteur, phone, email }) {
   return (
     <header className="agent-header-compact-home glass-card">
       <div className="agent-header-media-home">
         <div className="agent-header-avatar-wrapper-home">
-          <img
-            src={avatarSrc || "https://via.placeholder.com/85x85?text=Photo"}
-            alt={fullName}
-            className="agent-header-avatar-home"
-          />
+          <AgentAvatar src={avatarSrc} prenom={fullName.split(" ")[0]} nom={fullName.split(" ").slice(1).join(" ")} alt={fullName} className="agent-header-avatar-home" />
         </div>
         <div className="agent-header-info-home">
           <h2 className="agent-header-name-home">{fullName}</h2>

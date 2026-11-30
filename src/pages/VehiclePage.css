@@ -94,7 +94,7 @@
 .vp-garanties { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid #e3e8f0; display: grid; gap: 8px; font-weight: 600; font-size: .92rem; }
 .vp-garanties li { display: flex; align-items: center; gap: 8px; } .vp-garanties svg { color: #16a34a; flex: none; }
 .vp-agent { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border, #d3d9e3); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: inherit; }
-.vp-agent img, .vp-agent__init { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #eaf0fb; display: grid; place-items: center; font-weight: 800; color: #0b2545; flex: none; }
+.vp-agent img, .vp-agent .agent-initiales, .vp-agent__init { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #eaf0fb; display: grid; place-items: center; font-weight: 800; color: #0b2545; flex: none; }
 .vp-agent strong { display: block; } .vp-agent small { color: #475569; }
 .vp-appel-mobile { display: none; }
 

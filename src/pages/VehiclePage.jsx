@@ -1,3 +1,4 @@
+import AgentAvatar from "../components/AgentAvatar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -303,7 +304,7 @@ export default function VehiclePage() {
             </div>
             {agent && (
               <Link to={`/agent/${v.agent_id}`} className="vp-agent">
-                {agent.photo_url ? <img src={agent.photo_url} alt="" /> : <span className="vp-agent__init">{(agent.prenom || "?")[0]}</span>}
+                <AgentAvatar src={agent.photo_url} prenom={agent.prenom} nom={agent.nom} alt="" />
                 <span><strong>{agent.prenom} {agent.nom}</strong><small>{agent.secteur ? `Secteur : ${agent.secteur}` : "Agent CarActif"}</small></span>
               </Link>
             )}

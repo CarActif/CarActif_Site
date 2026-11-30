@@ -1,5 +1,6 @@
 
 
+import AgentAvatar from "../components/AgentAvatar";
 import usePageMeta from "../lib/usePageMeta";
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -113,11 +114,7 @@ export default function Equipe() {
                   if (e.key === "Enter") navigate(`/agent/${agent.id}`);
                 }}
               >
-                <img
-                  src={agent.photo_url && agent.photo_url !== '' ? agent.photo_url : "https://via.placeholder.com/85x85?text=Photo"}
-                  alt={`${agent.prenom || ''} ${agent.nom || ''}`}
-                  className="equipe-avatar"
-                />
+                <AgentAvatar src={agent.photo_url} prenom={agent.prenom} nom={agent.nom} className="equipe-avatar" />
                 <h3 className="equipe-name">{agent.prenom || ''} {agent.nom ? agent.nom.toUpperCase() : ''}</h3>
                 <div className="equipe-role">{agent.secteur || 'Secteur inconnu'}</div>
                 <div className="equipe-contact">
