@@ -1,0 +1,60 @@
+/* Menus déroulants : liste d'icônes à gauche, carte sombre à droite (ordinateur). Sections en liste sur téléphone. */
+.nav-groupe { position: static; }
+.nav-trigger { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
+.nav-chevron { transition: transform .25s ease; }
+.nav-groupe.is-open .nav-chevron { transform: rotate(180deg); }
+.nav-groupe.is-open > .nav-trigger { background: var(--accent-xlight); color: var(--blue); }
+
+.nav-panneau { display: none; }
+
+@media (min-width: 769px) {
+  .nav-panneau {
+    display: grid; grid-template-columns: minmax(230px, 1fr) 250px; gap: 12px; align-items: stretch;
+    position: absolute; top: calc(100% + 14px); right: 0; width: 540px; transform: translateY(-6px);
+    padding: 12px; border-radius: 22px; background: #fff; border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15,23,42,.06), 0 28px 60px -16px rgba(15,23,42,.28);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.2,.7,.2,1), visibility .22s;
+    z-index: 5;
+  }
+  .nav-groupe.is-open .nav-panneau { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+  .nav-section { display: none; }
+  .nav-liste { list-style: none; margin: 0; padding: 4px; display: grid; gap: 2px; align-content: start; }
+}
+
+.nav-item span { white-space: nowrap; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; color: var(--text); font-weight: 500; font-size: .95rem; text-decoration: none; transition: background .2s, color .2s; }
+.nav-item:hover, .nav-item.is-active { background: var(--accent-xlight, #eef3ff); color: var(--blue); }
+.nav-item__ico { color: var(--text3); flex: none; transition: color .2s; }
+.nav-item:hover .nav-item__ico, .nav-item.is-active .nav-item__ico { color: var(--blue); }
+.nav-item__fleche { margin-left: auto; color: var(--text3); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; flex: none; }
+.nav-item:hover .nav-item__fleche { opacity: 1; transform: none; }
+.nav-badge { font-style: normal; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #0b1a2e; color: #fff; }
+
+.nav-promo { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: linear-gradient(160deg, #0f2447 0%, #0b1a2e 100%); color: #fff; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.nav-promo:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(11,26,46,.6); }
+.nav-promo__kicker { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; color: #9db4d8; font-weight: 600; }
+.nav-promo strong { font-size: 1.1rem; line-height: 1.2; letter-spacing: -.02em; }
+.nav-promo__texte { font-size: .82rem; color: #c3d0e6; line-height: 1.4; }
+.nav-promo__cta { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .85rem; }
+
+/* Téléphone : le menu burger affiche les groupes sous forme de sections, comme le menu de Turismo */
+@media (max-width: 768px) {
+  .nav-links { max-height: calc(100dvh - 90px); overflow-y: auto; padding: 14px 12px !important; gap: 2px !important; }
+  .nav-trigger { display: none; }
+  .nav-groupe { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+  .nav-panneau { display: block; }
+  .nav-section { display: block; margin: 4px 10px 6px; font-size: .74rem; font-weight: 600; color: var(--text3); text-transform: none; }
+  .nav-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .nav-item { min-height: 48px; padding: 8px 10px; font-size: 1rem; }
+  .nav-item__fleche { opacity: 1; transform: none; }
+  .nav-promo { display: none; }
+  .nav-links > .nav-link { text-align: left !important; display: flex; align-items: center; min-height: 48px; padding: 8px 10px !important; font-size: 1rem; border-radius: 14px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links > .nav-link:first-child { order: 0; }
+  .nav-links > a[href="/vehicules"] { order: 1; }
+  .nav-groupe { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-panneau, .nav-chevron, .nav-promo { transition: none; } }
