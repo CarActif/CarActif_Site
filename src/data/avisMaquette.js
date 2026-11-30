@@ -1,5 +1,4 @@
-// AVIS FICTIFS, uniquement pour les présentations de la maquette (activés avec ?maquette dans l'URL).
-// Ne jamais afficher ces données sur le site public. Les vrais avis viendront de la collecte clients.
+// AVIS FICTIFS pour la maquette, affichés avec un bandeau explicite sur le site. À remplacer par de vrais avis clients.
 export const AVIS_MAQUETTE = [
   { n: "Julien", v: "Lille", r: "vendeur", s: 5, d: "2026-11-21", t: "J'avais peur de me retrouver avec 50 appels de curieux. Là, l'agent a tout filtré, j'ai juste eu les visites sérieuses. Vendu en 9 jours, au prix annoncé." },
   { n: "Sophie", v: "Dunkerque", r: "acheteur", s: 5, d: "2026-11-18", t: "Le paiement bloqué sur séquestre m'a vraiment rassurée, c'est mon premier achat à un particulier. Voiture conforme à l'annonce, tout s'est bien passé." },

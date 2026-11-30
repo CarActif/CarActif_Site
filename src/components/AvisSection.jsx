@@ -38,6 +38,7 @@ export default function AvisSection({ avis, maquette = false }) {
     <section className="simple-section avis" data-reveal>
       <h2 className="simple-title">Ils nous ont fait confiance</h2>
       <p className="simple-sub">Acheteurs et vendeurs racontent leur expérience avec CarActif.</p>
+      {maquette && <p className="avis-pill"><span aria-hidden="true">●</span> Aperçu de la maquette : exemples d'avis fictifs</p>}
 
       <div className="avis-resume">
         <div className="avis-note">
@@ -57,7 +58,7 @@ export default function AvisSection({ avis, maquette = false }) {
         <div className="avis-garanties">
           <span><ShieldCheck size={18} aria-hidden="true" /> Paiement sécurisé par séquestre</span>
           <span><ShieldCheck size={18} aria-hidden="true" /> Garantie mécanique 3 mois</span>
-          {maquette && <em className="avis-maquette">Avis fictifs, maquette de présentation</em>}
+          {maquette && <em className="avis-maquette">Exemples fictifs, remplacés par les avis de nos clients au lancement</em>}
         </div>
       </div>
 

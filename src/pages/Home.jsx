@@ -35,13 +35,6 @@ const Mots = ({ texte }) => texte.split(" ").map((m, i) => (
   </Fragment>
 ));
 
-function modeMaquette() {
-  try {
-    if (new URLSearchParams(window.location.search).has("maquette")) sessionStorage.setItem("maquette", "1");
-    return sessionStorage.getItem("maquette") === "1";
-  } catch { return false; }
-}
-
 export default function Home() {
   const racine = useRef(null);
   useReveal(racine);
@@ -112,7 +105,7 @@ export default function Home() {
           <Link to="/comment-ca-marche" className="steps-lien">Voir le détail <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
 
-        <AvisSection avis={modeMaquette() ? AVIS_MAQUETTE : []} maquette />
+        <AvisSection avis={AVIS_MAQUETTE} maquette />
 
         <section className="simple-section" data-reveal>
           <h2 className="simple-title">Nos partenaires</h2>
