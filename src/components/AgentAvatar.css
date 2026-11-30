@@ -16,3 +16,11 @@
 .equipe-avatar.agent-initiales { font-size: 2rem; margin-left: auto; margin-right: auto; }
 .agent-header-avatar-home.agent-initiales { font-size: 2.4rem; }
 .vp-agent .vp-agent__init, .vp-agent .agent-initiales { font-size: 1.1rem; background: linear-gradient(145deg, #1d4ed8 0%, #0b2545 100%); color: #fff; }
+
+/* Plus spécifique que les styles de page (.equipe-avatar / .agent-header-avatar-home posent un fond clair) */
+.agent-initiales.equipe-avatar,
+.agent-initiales.agent-header-avatar-home {
+  background: linear-gradient(145deg, #1d4ed8 0%, #0b2545 100%);
+  color: #fff;
+}
+.agent-initiales.equipe-avatar { display: grid; width: 100px; height: 100px; }
