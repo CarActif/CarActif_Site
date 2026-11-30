@@ -14,7 +14,7 @@ function isValidPlaque(p) {
   return /^[A-Z]{2}\d{3}[A-Z]{2}$/.test(v) || /^\d{1,4}[A-Z]{1,3}\d{2,3}$/.test(v);
 }
 
-const initial = { prenom: "", nom: "", telephone: "", email: "", plaque: "", kilometrage: "", consentementRgpd: false, societeSite: "" };
+const initial = { prenom: "", nom: "", telephone: "", email: "", codePostal: "", plaque: "", kilometrage: "", consentementRgpd: false, societeSite: "" };
 
 /** Demande d'estimation simplifiée : le client laisse ses coordonnées, un conseiller le rappelle. */
 export default function DemandeEstimation() {
@@ -34,6 +34,7 @@ export default function DemandeEstimation() {
     if (!isValidPlaque(form.plaque)) err.plaque = "La plaque d'immatriculation est obligatoire (ex : AB-123-CD).";
     if (!isValidPhoneFR(form.telephone)) err.telephone = "Numéro de téléphone invalide.";
     if (!isValidEmail(form.email)) err.email = "Adresse email invalide.";
+    if (!/^\d{5}$/.test(form.codePostal.trim())) err.codePostal = "Code postal invalide (5 chiffres).";
     if (!form.consentementRgpd) err.consentementRgpd = "L'accord est requis pour envoyer votre demande.";
     setErrors(err);
     if (Object.keys(err).length) return;
@@ -50,7 +51,7 @@ export default function DemandeEstimation() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          prenom: form.prenom, nom: form.nom, telephone: form.telephone, email: form.email,
+          prenom: form.prenom, nom: form.nom, telephone: form.telephone, email: form.email, codePostal: form.codePostal.trim(),
           message: infos, consentementRgpd: form.consentementRgpd, societeSite: form.societeSite, source: "estimation",
         }),
       });
@@ -107,6 +108,11 @@ export default function DemandeEstimation() {
         <label htmlFor="email">Adresse email *</label>
         <input id="email" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={set("email")} disabled={submitting} />
         {errors.email && <span className="bp-error">{errors.email}</span>}
+      </div>
+      <div className="bp-field">
+        <label htmlFor="codePostal">Code postal *</label>
+        <input id="codePostal" type="text" inputMode="numeric" autoComplete="postal-code" placeholder="59140" maxLength={5} value={form.codePostal} onChange={set("codePostal")} disabled={submitting} />
+        {errors.codePostal && <span className="bp-error">{errors.codePostal}</span>}
       </div>
       <div className="bp-field">
         <label htmlFor="plaque">Plaque d'immatriculation *</label>

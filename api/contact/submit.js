@@ -96,7 +96,7 @@ export default async function handler(req, res) {
   const hasCp = cp.length > 0;
   const hasDept = dept.length > 0;
 
-  if (!hasCp && !hasDept && source !== "estimation") {
+  if (!hasCp && !hasDept) {
     return res
       .status(400)
       .json({ success: false, error: "Merci de renseigner un code postal ou un département." });
