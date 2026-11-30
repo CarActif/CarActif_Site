@@ -9,8 +9,8 @@
 
 @media (min-width: 769px) {
   .nav-panneau {
-    display: grid; grid-template-columns: minmax(230px, 1fr) 250px; gap: 12px; align-items: stretch;
-    position: absolute; top: calc(100% + 14px); right: 0; width: 540px; transform: translateY(-6px);
+    display: grid; grid-template-columns: minmax(max-content, 1fr) 240px; gap: 12px; align-items: stretch;
+    position: absolute; top: calc(100% + 14px); right: 0; width: max-content; min-width: 540px; max-width: calc(100vw - 32px); transform: translateY(-6px);
     padding: 12px; border-radius: 22px; background: #fff; border: 1px solid var(--border);
     box-shadow: 0 2px 6px rgba(15,23,42,.06), 0 28px 60px -16px rgba(15,23,42,.28);
     opacity: 0; visibility: hidden; pointer-events: none;
