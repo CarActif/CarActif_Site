@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import usePageMeta from "../lib/usePageMeta";
 import "./HomeExtra.css";
 import "./HomeFx.css";
+import { MapPin, ClipboardCheck, Lock, KeyRound, ArrowRight } from "lucide-react";
 import Dashboard from "../components/Dashboard";
 import { MANDAT_CARD_SELECT } from "../utils/mandats";
 
@@ -92,11 +93,14 @@ export default function Home() {
 
         <section className="simple-section simple-section--tint" data-reveal>
           <h2 className="simple-title">Comment ça marche</h2>
-          <ol className="steps-row">
-            <li data-reveal style={{ "--i": 0 }}><span className="step-num">1</span><strong>Estimation chez vous</strong><span>Un expert estime votre voiture, sans engagement.</span></li>
-            <li data-reveal style={{ "--i": 1 }}><span className="step-num">2</span><strong>Annonce et visites</strong><span>Nous gérons photos, appels et visites.</span></li>
-            <li data-reveal style={{ "--i": 2 }}><span className="step-num">3</span><strong>Vente sécurisée</strong><span>Le paiement est bloqué sur séquestre avant la remise des clés.</span></li>
+          <p className="simple-sub">Vous ne gérez rien : on s'occupe de tout, de l'estimation à la remise des clés.</p>
+          <ol className="steps-row steps-row--4">
+            <li data-reveal style={{ "--i": 0 }}><span className="step-ico"><MapPin size={22} aria-hidden="true" /></span><span className="step-n">Étape 1</span><strong>Estimation chez vous</strong><span>Un agent de votre secteur estime votre voiture, sans engagement.</span></li>
+            <li data-reveal style={{ "--i": 1 }}><span className="step-ico"><ClipboardCheck size={22} aria-hidden="true" /></span><span className="step-n">Étape 2</span><strong>Contrôle et annonce</strong><span>Votre voiture est contrôlée, puis nous gérons annonce, appels et visites.</span></li>
+            <li data-reveal style={{ "--i": 2 }}><span className="step-ico"><Lock size={22} aria-hidden="true" /></span><span className="step-n">Étape 3</span><strong>Paiement sécurisé</strong><span>Les fonds de l'acheteur sont bloqués sur séquestre avant la remise des clés.</span></li>
+            <li data-reveal style={{ "--i": 3 }}><span className="step-ico"><KeyRound size={22} aria-hidden="true" /></span><span className="step-n">Étape 4</span><strong>Remise et versement</strong><span>Vous recevez le prix net convenu dès que la vente est finalisée.</span></li>
           </ol>
+          <Link to="/comment-ca-marche" className="steps-lien">Voir le détail <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
 
         <section className="simple-section" data-reveal>
