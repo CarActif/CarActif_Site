@@ -118,7 +118,9 @@ export default function VehiclePage() {
           {photos.length > 0 ? (
             <div className={`vp-piste${glisse ? " is-glisse" : ""}`} style={{ transform: `translate3d(calc(${-photo * 100}% + ${glisse}px), 0, 0)` }}>
               {photos.map((u, i) => (
-                <img key={u + i} src={u} alt={`${titre}, photo ${i + 1}`} className={i === photo ? "is-actif" : ""} loading={Math.abs(i - photo) <= 1 ? "eager" : "lazy"} draggable="false" />
+                <div className="vp-slide" key={u + i}>
+                  <img src={u} alt={`${titre}, photo ${i + 1}`} className={i === photo ? "is-actif" : ""} loading={Math.abs(i - photo) <= 1 ? "eager" : "lazy"} draggable="false" />
+                </div>
               ))}
             </div>
           ) : (

@@ -11,11 +11,12 @@
 .vp-hero__photo { position: relative; height: min(80vh, 780px); min-height: 440px; background: #12335f; overflow: hidden; }
 .vp-piste { display: flex; height: 100%; width: 100%; transition: transform .55s cubic-bezier(.22,.8,.2,1); will-change: transform; touch-action: pan-y; }
 .vp-piste.is-glisse { transition: none; }
-.vp-piste > img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; transform: scale(1.06); transition: transform 1.2s cubic-bezier(.22,.8,.2,1); }
-.vp-piste > img.is-actif { transform: scale(1); }
+.vp-slide { flex: 0 0 100%; width: 100%; height: 100%; overflow: hidden; }
+.vp-slide > img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; transform: scale(1.06); transition: transform 1.2s cubic-bezier(.22,.8,.2,1); }
+.vp-slide > img.is-actif { transform: scale(1); }
 .vp-vignettes button { transition: opacity .25s, border-color .25s, transform .25s; }
 .vp-vignettes button.is-active { transform: scale(1.06); }
-@media (prefers-reduced-motion: reduce) { .vp-piste, .vp-piste > img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .vp-piste, .vp-slide > img { transition: none; } }
 .vp-hero__vide { height: 100%; display: grid; place-items: center; color: #cbd5e1; font-weight: 600; }
 .vp-hero__degrade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,14,28,.55) 0%, rgba(5,14,28,0) 22%, rgba(5,14,28,0) 62%, rgba(5,14,28,.82) 100%); pointer-events: none; }
 .vp-hero__haut { position: absolute; top: 0; left: 0; right: 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 3; }
