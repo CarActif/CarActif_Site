@@ -407,3 +407,12 @@ body { font-size: 16px; color: var(--text); }
 @media (max-width: 767px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
 }
+
+/* Fluidité du défilement : sur téléphone/tablette, plus de grosses orbes floues animées en fond fixe (elles saturent le GPU de l'iPhone) */
+@media (hover: none), (max-width: 768px) {
+  .liquid-bg::before, .liquid-bg::after, .liquid-bg > .bg-orb-teal {
+    filter: none !important;
+    animation: none !important;
+    position: absolute !important;
+  }
+}

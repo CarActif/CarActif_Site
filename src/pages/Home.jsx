@@ -20,7 +20,7 @@ function useReveal(racine) {
     }
     const io = new IntersectionObserver((entrees) => {
       entrees.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
     cibles.forEach((c) => io.observe(c));
     return () => io.disconnect();
   });

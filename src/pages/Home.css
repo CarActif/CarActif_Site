@@ -10,8 +10,8 @@ body {
 
 .home-wrapper {
   min-height: 100vh;
-  width: 100vw;
-  overflow-x: hidden;
+  width: 100%;
+  overflow-x: clip;
   background: var(--bg);
 }
 
@@ -801,9 +801,9 @@ body {
 /* GENERAL SCROLL & OVERRIDES */
 
 html, body {
-  overflow-x: hidden !important;
   background: var(--bg);
 }
+body { overflow-x: clip; }
 
 * {
   box-sizing: border-box;

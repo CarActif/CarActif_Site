@@ -41,7 +41,7 @@ nav.navbar.navbar--scrolled {
 .navbar--scrolled .navbar__inner {
   background: var(--surface-solid);
   box-shadow: var(--shadow-md);
-  min-height: 54px;
+  min-height: 68px;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
