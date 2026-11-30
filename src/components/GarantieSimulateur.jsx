@@ -5,7 +5,7 @@ import "./GarantieSimulateur.css";
 const eur = (n) =>
   Number(n).toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
 
-export default function GarantieSimulateur({ annee, kilometrage, marque }) {
+export default function GarantieSimulateur({ annee, kilometrage, marque, messageVide }) {
   const [niveaux, setNiveaux] = useState(null);
   const [duree, setDuree] = useState(null);
   const [code, setCode] = useState(null);
@@ -34,7 +34,8 @@ export default function GarantieSimulateur({ annee, kilometrage, marque }) {
     [niveaux]
   );
 
-  if (!niveaux || niveaux.length === 0) return null;
+  if (!niveaux) return messageVide ? <div className="gs gs--vide">Calcul en cours...</div> : null;
+  if (niveaux.length === 0) return messageVide ? <div className="gs gs--vide">{messageVide}</div> : null;
 
   const prixDe = (n, d) => n.durees.find((x) => x.duree === d)?.prix_ttc ?? null;
   const choisi = niveaux.find((n) => n.code === code);

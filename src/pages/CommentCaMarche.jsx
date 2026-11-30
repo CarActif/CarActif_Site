@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "../styles/chipSection.css";
 import "./CommentCaMarche.css";
 import usePageMeta from "../lib/usePageMeta";
+import GarantieDemo from "../components/GarantieDemo";
 
 const ETAPES = [
   {
@@ -185,9 +186,14 @@ export default function CommentCaMarche() {
         <div className="chip-header" role="heading" aria-level="2">
           <span className="chip-title"><span className="chip-bold">Et la garantie ?</span></span>
         </div>
-        <p>
-          Une garantie mécanique de 3 mois est incluse pour l'acheteur (véhicules éligibles).{" "}
-          <Link to="/garantie" className="link-accent">Voir le détail de la garantie</Link>.
+        <p className="section-subtitle">
+          Une garantie mécanique de 3 mois est incluse pour l'acheteur (véhicules éligibles).
+          Déplacez les curseurs pour voir ce que couvre la garantie et ce que coûtent les niveaux supérieurs
+          pour un véhicule comme le vôtre.
+        </p>
+        <GarantieDemo />
+        <p className="ccm-garantie-lien">
+          <Link to="/garantie" className="link-accent">Voir le détail de la garantie</Link>
         </p>
       </section>
 
